@@ -23,6 +23,7 @@ function isPractice(path: string) {
 
 export function Header() {
   const path = usePathname();
+  const cleanPath = path.replace(/\/$/, "") || "/";
   const viewer = isPractice(path);
   const { user, setLoginOpen, logout } = useAuth();
   const [menu, setMenu] = useState(false);
@@ -33,23 +34,32 @@ export function Header() {
     <header className="site-header">
       <div className="site-header-bar">
         <Link href="/" className="site-logo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-            <path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A2.5 2.5 0 0 0 6 22V4.5Z" />
-            <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2H18" />
-          </svg>
-          <span>雅思真题在线</span>
+          <span className="site-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A2.5 2.5 0 0 0 6 22V4.5Z" />
+              <path d="M6 4.5A2.5 2.5 0 0 1 8.5 2H18" />
+            </svg>
+          </span>
+          <span className="site-logo-text">
+            <strong>雅思真题在线</strong>
+            <small>IELTS Trainer</small>
+          </span>
         </Link>
-        <span className="site-badge" title="自研模拟，不是官方题库">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <span className="site-badge" title="原创模拟卷，无付费墙，非官方题库">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             <path d="M9 12l2 2 4-4" />
           </svg>
-          自研模拟卷
+          原创模拟 · 零付费墙
         </span>
         <div className="site-header-actions">
-          <nav className="site-nav">
+          <nav className="site-nav" aria-label="主导航">
             {links.map((link) => (
-              <Link key={link.href} href={link.href}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cleanPath === link.href ? "is-active" : undefined}
+              >
                 {link.label}
               </Link>
             ))}
@@ -69,10 +79,10 @@ export function Header() {
           </button>
         </div>
       </div>
-      <Modal open={menu} onClose={() => setMenu(false)} title="去哪里">
-        <div className="flex flex-col">
+      <Modal open={menu} onClose={() => setMenu(false)} title="导航">
+        <div className="flex flex-col gap-1">
           <Link href="/" className="btn btn-text justify-start" onClick={() => setMenu(false)}>
-            试卷目录
+            练习主页
           </Link>
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="btn btn-text justify-start" onClick={() => setMenu(false)}>
@@ -97,7 +107,7 @@ export function Header() {
                 setLoginOpen(true);
               }}
             >
-              登录
+              本地登录
             </button>
           )}
         </div>

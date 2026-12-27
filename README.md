@@ -1,50 +1,72 @@
-# 雅思真题在线
+# IELTS Trainer · 雅思真题在线
 
-首页只有听力、阅读、写作、翻译四个板块。点进去是同一套卷面：听录音或朗读、选词听读音并收藏、在正文上做记号。题目是原创模拟卷，不复制其他站点的代码、商标或试卷。
+[![CI](https://github.com/tom61-bl/ielts-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/tom61-bl/ielts-trainer/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/tom61-bl/ielts-trainer/actions/workflows/pages.yml/badge.svg)](https://github.com/tom61-bl/ielts-trainer/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-18362e.svg)](LICENSE)
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-目录里的三套卷是本站写的模拟题。城镇、人物和图表数字都是虚构的，不是剑桥雅思，也不是官方样题的拷贝。阅读页登录后可以导入自己的 Markdown，文件只留在这台浏览器里。
+> **Exam-layout IELTS Listening, Reading, Writing & Translation studio — 100% browser-local, zero paywall, static Next.js export.**  
+> 按真题卷面排版练习雅思听、读、写、译的开源训练工作台：内置原创模拟卷、题号音频锚点、划词英式发音、四色批注、整句中译与 Markdown 私有卷导入，全部数据留在本地浏览器。
 
-## 本地运行
+**[Live Demo / 在线体验 → https://tom61-bl.github.io/ielts-trainer/](https://tom61-bl.github.io/ielts-trainer/)**
+
+![IELTS Trainer Preview](docs/assets/preview-home.png)
+
+---
+
+## Highlights / 核心特性
+
+| Module / 模块 | Capabilities / 功能亮点 |
+| --- | --- |
+| **Listening / 听力** | Bottom transport bar, playback rate control, **question-number audio anchor jump**, auto-grading answer sheet & explanations. |
+| **Reading / 阅读** | Split-pane passage & question workspace, full-passage TTS read-aloud, 4-color persistent highlighter, **private Markdown paper import**. |
+| **Writing / 写作** | Side-by-side prompt/chart & distraction-free editor, live word count, timer, and built-in model essays. |
+| **Translation / 翻译** | Paragraph-by-paragraph Chinese translation toggle, full-paragraph read-aloud, instant word lookup & personal wordbook. |
+| **Study Toolkit / 精学工具** | Instant English word lookup (IPA + Chinese meaning + British English TTS preference), sentence translation popup, Light / Dark / Eye-care themes. |
+| **Local-First / 本地优先** | Zero paywall, zero backend tracking. Progress (`ielts:progress:<paperId>`), highlights, wordbook, and imported Markdown papers stay in your browser (`localStorage` / `IndexedDB`). |
+
+> **Original Content Notice / 原创声明**: All 3 bundled mock papers (`qingjuan-a1`, `qingjuan-a2`, `qingjuan-g1`) plus the Markdown sample (`remote-work`) are original practice materials with fictional towns, people, and figures—not Cambridge IELTS or official exam copies.
+
+---
+
+## Quick Start / 快速开始
 
 ```bash
+git clone https://github.com/tom61-bl/ielts-trainer.git
+cd ielts-trainer
 npm install
 npm run dev
 ```
 
-打开 [http://127.0.0.1:43123](http://127.0.0.1:43123)。
+Open [http://127.0.0.1:43123](http://127.0.0.1:43123).
+
+### Verification / 校验与构建
 
 ```bash
-npm test
-npm run lint
+npm run lint       # ESLint (Next.js + TypeScript)
+npm run typecheck  # TypeScript strict check
+npm test           # 21 Node native unit & content-integrity tests
+npm run build      # Static export to out/
 ```
 
-重新生成试卷 PDF、听力音频和 JSON：
+*(Optional)* Regenerate sample PDFs, MP3 audio, and JSON datasets with Python (`PyMuPDF`, `edge-tts`, `ffmpeg`):
 
 ```bash
 npm run samples
 ```
 
-这一步需要 Python、PyMuPDF、edge-tts 和 ffmpeg，并且要能访问语音合成服务。生成结果已经放在 `public/samples` 和 `data`，日常开发不必重跑。
+---
 
-## 现在能做什么
+## Architecture / 架构概览
 
-- 首页四个板块：听力、阅读、写作、翻译
-- 听力：播放、倍速、题号跳转、答题卡
-- 阅读：分栏做题，朗读整篇，登录后导入 Markdown
-- 写作：题目和稿纸、字数、计时、范文
-- 翻译：按段展开中文，整篇朗读
-- 选词：音标、释义、英语读音、收藏到生词本
-- 译句和高亮：黄、粉、绿、蓝，笔迹留在这台浏览器
-- 浅色、深色、护眼
+- **Static Export**: Next.js 15 App Router (`output: "export"`) deployed automatically to GitHub Pages via `.github/workflows/pages.yml` with `NEXT_PUBLIC_BASE_PATH` support.
+- **Automated Guardrails**: `.github/workflows/ci.yml` enforces `lint` + `typecheck` + `test` + `build` on every push and PR, verifying content-addressed assets, 100% answer-key coverage, writing samples, sentence translations, and `ielts:*` storage contracts.
 
-对答案、释义、译文和范文都直接打开，没有付费墙。进度键名是 `ielts:progress:<paperId>`。
+## Companion Project / 配套项目
 
-## 部署到 GitHub Pages
+- **[tom61-bl/ielts-vault](https://github.com/tom61-bl/ielts-vault)** — Curated IELTS study notes, vocabulary, and preparation knowledge base (雅思备考知识库). Pair it with **IELTS Trainer** for end-to-end exam preparation.
 
-线上地址：[https://tom61-bl.github.io/ielts-trainer/](https://tom61-bl.github.io/ielts-trainer/)。仓库是 [tom61-bl/ielts-trainer](https://github.com/tom61-bl/ielts-trainer)。
+## License
 
-站点是静态导出。推到仓库的 `main` 后，`.github/workflows/pages.yml` 会构建 `out/` 并发布到 GitHub Pages。项目站的地址是 `https://<用户名>.github.io/<仓库名>/`，构建时会把 `NEXT_PUBLIC_BASE_PATH` 设成 `/<仓库名>`。如果仓库名以 `.github.io` 结尾，前缀留空。
-
-仓库 Settings → Pages 的 Source 选 GitHub Actions。仓库需要是公开的，免费账号才能用 Pages。
-
-本机账号、进度和笔迹都在浏览器里，换设备不会跟着走。
+Released under the [MIT License](LICENSE).

@@ -3,25 +3,31 @@ import { compliance, site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-line">
-      <div className="mx-auto grid max-w-[1200px] gap-6 px-4 py-10 text-sm leading-7 text-muted md:grid-cols-[1.2fr_.8fr]">
+    <footer className="site-footer">
+      <div className="site-footer-inner">
         <div>
-          <p className="font-medium text-ink">{site.name}</p>
+          <p className="site-footer-brand">
+            {site.name} <span>· {site.enName}</span>
+          </p>
           {compliance.map((line) => (
             <p key={line} className="mt-2">
               {line}
             </p>
           ))}
         </div>
-        <div className="space-y-2">
-          <p>域名与备案号在部署后由站长填写。这里不放虚假备案。</p>
-          <p>
-            {site.contactEmail
-              ? `联系：${site.contactEmail}`
-              : "联系邮箱还空着。部署时改 lib/site.ts。"}
-          </p>
-          <p className="flex gap-4">
-            <Link href="/help">帮助与合规</Link>
+        <div className="site-footer-links">
+          <p className="site-footer-heading">项目与资源</p>
+          <div className="site-footer-nav">
+            <Link href="/help">帮助与合规说明</Link>
+            <a href={site.repoUrl} target="_blank" rel="noreferrer">
+              GitHub 仓库 (MIT)
+            </a>
+            <a href={site.vaultUrl} target="_blank" rel="noreferrer">
+              IELTS Vault 备考知识库
+            </a>
+          </div>
+          <p className="mt-3 text-xs text-muted">
+            Static Next.js export · Local-first study workspace
           </p>
         </div>
       </div>
