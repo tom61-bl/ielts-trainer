@@ -1,6 +1,5 @@
 import papers from "@/data/papers.json";
 import writingTasks from "@/data/writing.json";
-import speakingPrompts from "@/data/speaking.json";
 import qA1 from "@/data/questions/qingjuan-a1.json";
 import qA2 from "@/data/questions/qingjuan-a2.json";
 import qG1 from "@/data/questions/qingjuan-g1.json";
@@ -14,8 +13,6 @@ import type {
   Paper,
   PassageFile,
   Question,
-  Skill,
-  SpeakingPrompt,
   WritingTask,
 } from "./types";
 
@@ -52,10 +49,6 @@ export function getPapers(): Paper[] {
     }));
 }
 
-export function questionTotals(): Record<string, number> {
-  return Object.fromEntries(Object.entries(questionMap).map(([id, questions]) => [id, questions.length]));
-}
-
 export function getPaper(id: string) {
   return getPapers().find((paper) => paper.id === id) ?? null;
 }
@@ -70,13 +63,4 @@ export function getPassageFile(id: string): PassageFile {
 
 export function getWritingTasks() {
   return writingTasks as WritingTask[];
-}
-
-export function getSpeakingPrompts() {
-  return speakingPrompts as SpeakingPrompt[];
-}
-
-export function paperHasSkill(paper: Paper, skill: Skill | "all") {
-  if (skill === "all") return true;
-  return paper.skills.includes(skill);
 }
